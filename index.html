@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MJ's Homestay & Cafe — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board: #1f2e29;
+    --board-dark: #16201c;
+    --chalk: #eef3ee;
+    --chalk-dim: #b9c7bf;
+    --wood: #8a5a3a;
+    --wood-dark: #5e3b24;
+    --accent: #e8a33d;
+    --accent-soft: #f0c98a;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background: var(--board-dark);
+    color: var(--chalk);
+    font-family: 'Inter', sans-serif;
+    overflow-x:hidden;
+  }
+
+  /* chalk texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 2px 4px;
+    pointer-events:none;
+    z-index: 0;
+    opacity:0.6;
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    min-height: 92vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 40px 20px;
+    background: var(--board) url('chalkboard_hero_bg.png') no-repeat center center;
+    background-size: cover;
+    border-bottom: 14px solid var(--wood-dark);
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle, rgba(22,32,28,0.25) 20%, rgba(22,32,28,0.7) 100%),
+      radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: auto, 4px 4px;
+    opacity:0.9;
+    z-index: 0;
+  }
+  .eyebrow{
+    font-family:'Caveat', cursive;
+    font-size: clamp(22px,3vw,30px);
+    color: var(--accent-soft);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    position:relative; z-index:1;
+    transform: rotate(-2deg);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+  }
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: clamp(46px, 8vw, 96px);
+    line-height: 0.95;
+    margin: 0 0 14px;
+    position:relative; z-index:1;
+    letter-spacing: -1px;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+  }
+  .hero h1 .script{
+    display:block;
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-style:normal;
+    font-size: clamp(36px,6vw,64px);
+    color: var(--accent);
+    margin-top: -6px;
+    transform: rotate(-1.5deg);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+  }
+  .hero p.tag{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--chalk-dim);
+    font-size: clamp(16px, 2.5vw, 22px);
+    max-width: 440px;
+    margin: 0 auto 36px;
+    position:relative; z-index:1;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    line-height: 1.4;
+  }
+  .scroll-cue{
+    position:relative; z-index:1;
+    font-family:'Caveat', cursive;
+    font-size: clamp(32px, 6vw, 48px);
+    color: var(--chalk-dim);
+    text-decoration: none;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    animation: bob 2.2s ease-in-out infinite;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  .scroll-cue:hover{
+    color: var(--accent-soft);
+  }
+  .scroll-cue svg{ width:26px; height:26px; }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);} }
+
+  .call-btn {
+    position:relative; z-index:1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    font-family: 'Fraunces', serif;
+    font-size: clamp(18px, 2.5vw, 22px);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 99px;
+    margin-bottom: 24px;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .call-btn:hover {
+    background: rgba(232,163,61,0.08);
+    color: var(--accent-soft);
+    border-color: var(--accent-soft);
+    transform: translateY(-2px);
+  }
+  .call-btn svg { width: 20px; height: 20px; }
+
+  .bottom-call {
+    text-align: center;
+    padding: 30px 20px 0;
+    margin-top: 10px;
+  }
+  .bottom-call a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    font-family: 'Fraunces', serif;
+    font-size: clamp(18px, 2.5vw, 22px);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 99px;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .bottom-call a:hover {
+    background: rgba(232,163,61,0.08);
+    color: var(--accent-soft);
+    border-color: var(--accent-soft);
+    transform: translateY(-2px);
+  }
+  .bottom-call svg { width: 20px; height: 20px; }
+
+  /* NAV */
+  .nav{
+    position: sticky; top:0; z-index: 50;
+    background: var(--wood-dark);
+    border-bottom: 4px solid var(--wood);
+    overflow-x:auto;
+    white-space:nowrap;
+    -ms-overflow-style:none; scrollbar-width:none;
+  }
+  .nav::-webkit-scrollbar{display:none;}
+  .nav-inner{
+    display:inline-flex;
+    gap: 6px;
+    padding: 14px 18px;
+  }
+  .nav a{
+    font-family:'Caveat', cursive;
+    font-size: 20px;
+    color: var(--chalk-dim);
+    text-decoration:none;
+    padding: 7px 16px;
+    border: 1.5px dashed transparent;
+    border-radius: 999px;
+    transition: all .2s ease;
+    flex-shrink:0;
+  }
+  .nav a:hover, .nav a.active{
+    color: var(--accent-soft);
+    border-color: rgba(232,163,61,0.5);
+    background: rgba(232,163,61,0.08);
+  }
+
+  @media (max-width: 768px){
+    .nav{
+      overflow-x: visible;
+      white-space: normal;
+    }
+    .nav-inner{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 14px;
+    }
+    .nav a{
+      font-size: 16px;
+      padding: 6px 4px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: normal;
+      line-height: 1.1;
+      border-radius: 8px;
+      min-height: 42px;
+    }
+  }
+
+  /* SECTIONS */
+  main{ position:relative; z-index:1; }
+  .section{
+    padding: 90px 20px 50px;
+    max-width: 860px;
+    margin: 0 auto;
+    scroll-margin-top: 70px;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .section-num{
+    font-family:'Caveat', cursive;
+    color: var(--accent);
+    font-size: 22px;
+  }
+  .section h2{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(34px,5vw,52px);
+    margin:0;
+    letter-spacing:-0.5px;
+  }
+  .section .sub{
+    font-family:'Caveat', cursive;
+    color: var(--chalk-dim);
+    font-size: 19px;
+    margin: 0 0 36px;
+    transform: rotate(-0.5deg);
+  }
+  .divider{
+    border:none;
+    border-top: 1.5px dashed rgba(238,243,238,0.18);
+    margin: 0 0 36px;
+  }
+
+  .section h3{
+    font-family:'Fraunces', serif;
+    color: var(--accent-soft);
+    font-size: 24px;
+    font-weight: 500;
+    margin: 40px 0 16px;
+    letter-spacing: -0.3px;
+  }
+  .section h3:first-of-type {
+    margin-top: 10px;
+  }
+
+  .menu-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 80px;
+  }
+  @media (max-width: 640px){
+    .menu-grid{ 
+      grid-template-columns: 1fr 1fr; 
+      gap: 16px 32px; 
+    }
+    .item .name { font-size: 14.5px; }
+    .item .price { font-size: 16px; }
+    .item .name .note { font-size: 10px; }
+  }
+
+  .item{
+    display:flex;
+    align-items:baseline;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(238,243,238,0.08);
+    opacity:0;
+    transform: translateY(14px);
+    animation: rise .6s ease forwards;
+  }
+  @keyframes rise{ to{ opacity:1; transform:translateY(0);} }
+
+  .item .name{
+    font-family:'Fraunces', serif;
+    font-size: 17.5px;
+    font-weight:500;
+    color: var(--chalk);
+  }
+  .item .name .note{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    color: var(--chalk-dim);
+    font-weight:400;
+    margin-top:2px;
+  }
+  .item .fill{
+    flex: 0 1 24px;
+    border-bottom: 1.5px dotted rgba(238,243,238,0.3);
+    transform: translateY(-4px);
+    margin: 0 6px;
+  }
+  .item .price{
+    font-family:'Caveat', cursive;
+    font-size: 22px;
+    color: var(--accent-soft);
+    white-space:nowrap;
+  }
+
+  .item .name{ position:relative; }
+
+  .footer {
+    border-top: 1px dashed rgba(255,255,255,0.1);
+    padding: 60px 20px;
+    margin-top: 60px;
+    font-family: 'Inter', sans-serif;
+  }
+  .footer-content {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  .footer-left {
+    max-width: 380px;
+  }
+  .made-with-love {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(14px, 4.2vw, 28px);
+    color: var(--accent-soft);
+    margin-bottom: 12px;
+    white-space: nowrap;
+  }
+  .made-with-love a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-style: dashed;
+    text-underline-offset: 4px;
+  }
+  .made-with-love a:hover {
+    color: var(--accent);
+  }
+  .footer-left h3 {
+    font-size: 22px;
+    color: var(--chalk);
+    margin: 0 0 12px;
+    font-weight: 500;
+  }
+  .footer-left p {
+    color: var(--chalk-dim);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .footer-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--chalk-dim);
+    font-size: 15px;
+  }
+  .contact-item a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-style: dashed;
+    text-underline-offset: 4px;
+    transition: color 0.2s;
+  }
+  .contact-item a:hover {
+    color: var(--accent-soft);
+  }
+  .contact-item svg {
+    width: 18px;
+    height: 18px;
+    color: var(--chalk-dim);
+  }
+  .portfolio-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--accent-soft);
+    text-decoration: underline;
+    text-decoration-style: dashed;
+    text-underline-offset: 4px;
+    font-size: 15px;
+  }
+  .portfolio-link:hover {
+    color: var(--accent);
+  }
+  @media (min-width: 768px) {
+    .footer-right { align-items: flex-end; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="eyebrow">good food, easy days ☼</div>
+  <h1>MJ's<span class="script">Homestay &amp; Cafe</span></h1>
+  <p class="tag">Breakfast, quick bites, Israeli food, main course &amp; the good cups of tea — scroll down, it's all here.</p>
+  <a href="tel:+917018375845" class="call-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+    Call for Order: 7018375845
+  </a>
+  <a href="#breakfast" class="scroll-cue">
+    scroll for menu
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </a>
+</section>
+
+<nav class="nav">
+  <div class="nav-inner" id="navInner">
+    <a href="#breakfast">Breakfast</a>
+    <a href="#quick-bites">Quick Bites</a>
+    <a href="#maggi">Maggi Moment</a>
+    <a href="#soup-pasta">Soup &amp; Pasta</a>
+    <a href="#mains">Main Course</a>
+    <a href="#thali">Thali &amp; Combo</a>
+    <a href="#israeli">Israeli Food</a>
+    <a href="#dessert">Desserts &amp; Specials</a>
+    <a href="#drinks">Drinks</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 01 BREAKFAST -->
+  <section class="section" id="breakfast">
+    <div class="section-head"><h2>Breakfast</h2></div>
+    <hr class="divider">
+    
+    <h3>Egg Corner</h3>
+    <div class="menu-grid">
+      <div class="item"><span class="name">Boiled Eggs<span class="note">2 pieces</span></span><span class="fill"></span><span class="price">₹100</span></div>
+      <div class="item"><span class="name">Omelette<span class="note">plain / veg</span></span><span class="fill"></span><span class="price">₹120 / 150</span></div>
+      <div class="item"><span class="name">Bread Omelette</span><span class="fill"></span><span class="price">₹180</span></div>
+      <div class="item"><span class="name">Egg Bhurji<span class="note">with Toast</span></span><span class="fill"></span><span class="price">₹180</span></div>
+      <div class="item"><span class="name">Cheese Omelette</span><span class="fill"></span><span class="price">₹200</span></div>
+      <div class="item"><span class="name">Poached / Sunny Side</span><span class="fill"></span><span class="price">₹90</span></div>
+      <div class="item"><span class="name">Egg Sandwich</span><span class="fill"></span><span class="price">₹150</span></div>
+    </div>
+
+    <h3>Breads</h3>
+    <div class="menu-grid">
+      <div class="item"><span class="name">Toast<span class="note">Butter / Jam</span></span><span class="fill"></span><span class="price">₹100</span></div>
+      <div class="item"><span class="name">Cheese Toast</span><span class="fill"></span><span class="price">₹150</span></div>
+      <div class="item"><span class="name">Peanut Butter Toast</span><span class="fill"></span><span class="price">₹120</span></div>
+      <div class="item"><span class="name">Garlic Butter Toast</span><span class="fill"></span><span class="price">₹140</span></div>
+    </div>
+
+    <h3>Prantha Ghar</h3>
+    <div class="menu-grid">
+      <div class="item"><span class="name">Aloo Paratha (2)<span class="note">with Curd or Pickle</span></span><span class="fill"></span><span class="price">₹290</span></div>
+      <div class="item"><span class="name">Mix Veg Paratha (2)</span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">Paneer Paratha (2)</span><span class="fill"></span><span class="price">₹400</span></div>
+      <div class="item"><span class="name">Egg Paratha (1)</span><span class="fill"></span><span class="price">₹200</span></div>
+    </div>
+
+    <h3>Healthy Bowl</h3>
+    <div class="menu-grid">
+      <div class="item"><span class="name">Oats with Milk &amp; Fruits</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Poha</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Upma</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Khichdi</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Curd Rice</span><span class="fill"></span><span class="price">₹250</span></div>
+    </div>
+  </section>
+
+  <!-- 02 QUICK BITES -->
+  <section class="section" id="quick-bites">
+    <div class="section-head"><h2>Quick Bites</h2></div>
+    <hr class="divider">
+    <div class="menu-grid">
+      <div class="item"><span class="name">French Fries</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Crispy Potatoes</span><span class="fill"></span><span class="price">₹260</span></div>
+      <div class="item"><span class="name">Bread Roll</span><span class="fill"></span><span class="price">₹280</span></div>
+      <div class="item"><span class="name">Egg Wrap</span><span class="fill"></span><span class="price">₹280</span></div>
+      <div class="item"><span class="name">Cheese Balls</span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">Bread with Hashbrown</span><span class="fill"></span><span class="price">₹320</span></div>
+      <div class="item"><span class="name">Veg Pakoda</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Peanut Masala</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Fruit Bowl</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Sauté Veggies<span class="note">with Creamy Dip</span></span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">Veg Sandwich</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Chicken Sandwich</span><span class="fill"></span><span class="price">₹350</span></div>
+    </div>
+  </section>
+
+  <!-- 03 MAGGI MOMENT -->
+  <section class="section" id="maggi">
+    <div class="section-head"><h2>Maggi Moment</h2></div>
+    <hr class="divider">
+    <div class="menu-grid">
+      <div class="item"><span class="name">Plain Maggi</span><span class="fill"></span><span class="price">₹100</span></div>
+      <div class="item"><span class="name">Veg Maggi</span><span class="fill"></span><span class="price">₹150</span></div>
+      <div class="item"><span class="name">Tadka Maggi<span class="note">Desi Style</span></span><span class="fill"></span><span class="price">₹170</span></div>
+      <div class="item"><span class="name">Cheese Maggi</span><span class="fill"></span><span class="price">₹200</span></div>
+      <div class="item"><span class="name">Egg Maggi</span><span class="fill"></span><span class="price">₹150</span></div>
+    </div>
+  </section>
+
+  <!-- 04 SOUP & PASTA -->
+  <section class="section" id="soup-pasta">
+    <div class="section-head"><h2>Soup &amp; Pasta</h2></div>
+    <hr class="divider">
+    
+    <h3>Soup</h3>
+    <div class="menu-grid">
+      <div class="item"><span class="name">Veg Soup</span><span class="fill"></span><span class="price">₹200</span></div>
+      <div class="item"><span class="name">Chicken Soup</span><span class="fill"></span><span class="price">₹280</span></div>
+      <div class="item"><span class="name">Channa Soup</span><span class="fill"></span><span class="price">₹200</span></div>
+      <div class="item"><span class="name">Mushroom Soup</span><span class="fill"></span><span class="price">₹220</span></div>
+      <div class="item"><span class="name">Lentil Soup</span><span class="fill"></span><span class="price">₹190</span></div>
+    </div>
+
+    <h3>Pasta</h3>
+    <div class="menu-grid">
+      <div class="item"><span class="name">Alfredo Pasta</span><span class="fill"></span><span class="price">₹320</span></div>
+      <div class="item"><span class="name">Arrabbiata Pasta</span><span class="fill"></span><span class="price">₹340</span></div>
+      <div class="item"><span class="name">Pink Sauce Pasta</span><span class="fill"></span><span class="price">₹350</span></div>
+      <div class="item"><span class="name">Mac &amp; Cheese</span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">Pesto Pasta</span><span class="fill"></span><span class="price">₹360</span></div>
+      <div class="item"><span class="name">Lemon Butter Pasta</span><span class="fill"></span><span class="price">₹390</span></div>
+      <div class="item"><span class="name">Chicken Alfredo Pasta</span><span class="fill"></span><span class="price">₹500</span></div>
+    </div>
+  </section>
+
+  <!-- 05 MAIN COURSE -->
+  <section class="section" id="mains">
+    <div class="section-head"><h2>Main Course</h2></div>
+    <hr class="divider">
+    
+    <h3>Vegetarian</h3>
+    <div class="menu-grid">
+      <div class="item"><span class="name">Dal Tadka / Dal Fry</span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">Mix Veg</span><span class="fill"></span><span class="price">₹350</span></div>
+      <div class="item"><span class="name">Chole Masala</span><span class="fill"></span><span class="price">₹350</span></div>
+      <div class="item"><span class="name">Kadhi Pakora</span><span class="fill"></span><span class="price">₹350</span></div>
+      <div class="item"><span class="name">Aloo Gobhi</span><span class="fill"></span><span class="price">₹350</span></div>
+      <div class="item"><span class="name">Zucchini</span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">French Beans</span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">Bhindi Masala</span><span class="fill"></span><span class="price">₹350</span></div>
+      <div class="item"><span class="name">Aloo Zeera</span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">Chapati / Tawa Roti</span><span class="fill"></span><span class="price">₹50</span></div>
+      <div class="item"><span class="name">Butter Roti</span><span class="fill"></span><span class="price">₹55</span></div>
+      <div class="item"><span class="name">Extra Sabji or Daal</span><span class="fill"></span><span class="price">₹60</span></div>
+      <div class="item"><span class="name">Salad</span><span class="fill"></span><span class="price">₹200</span></div>
+      <div class="item"><span class="name">Jeera Rice</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Veg Biryani</span><span class="fill"></span><span class="price">₹499</span></div>
+    </div>
+
+    <h3>Non-Vegetarian</h3>
+    <div class="menu-grid">
+      <div class="item"><span class="name">Chicken Masala</span><span class="fill"></span><span class="price">₹599</span></div>
+      <div class="item"><span class="name">Chicken Gravy</span><span class="fill"></span><span class="price">₹599</span></div>
+      <div class="item"><span class="name">Butter Chicken</span><span class="fill"></span><span class="price">₹699</span></div>
+      <div class="item"><span class="name">Lemon Butter Chicken</span><span class="fill"></span><span class="price">₹699</span></div>
+      <div class="item"><span class="name">Chicken Biryani<span class="note">2 servings</span></span><span class="fill"></span><span class="price">₹699</span></div>
+    </div>
+  </section>
+
+  <!-- 06 THALI & COMBO -->
+  <section class="section" id="thali">
+    <div class="section-head"><h2>Thali &amp; Combo</h2></div>
+    <hr class="divider">
+    
+    <h3>Thali</h3>
+    <div class="menu-grid">
+      <div class="item"><span class="name">Veg Thali<span class="note">Simple, wholesome, best selling</span></span><span class="fill"></span><span class="price">₹350</span></div>
+      <div class="item"><span class="name">Paneer Thali<span class="note">For craving something rich &amp; flavourful</span></span><span class="fill"></span><span class="price">₹450</span></div>
+      <div class="item"><span class="name">Egg Thali<span class="note">Quick, protein rich</span></span><span class="fill"></span><span class="price">₹400</span></div>
+      <div class="item"><span class="name">Chicken Thali<span class="note">Homestyle North Indian taste</span></span><span class="fill"></span><span class="price">₹600</span></div>
+    </div>
+
+    <h3>Combo</h3>
+    <div class="menu-grid">
+      <div class="item"><span class="name">Daal + Rice Bowl</span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">Egg Curry + Rice</span><span class="fill"></span><span class="price">₹350</span></div>
+      <div class="item"><span class="name">Chicken Curry + Rice Bowl</span><span class="fill"></span><span class="price">₹400</span></div>
+      <div class="item"><span class="name">Sabji + Chapati (4)</span><span class="fill"></span><span class="price">₹300</span></div>
+    </div>
+  </section>
+
+  <!-- 07 ISRAELI FOOD -->
+  <section class="section" id="israeli">
+    <div class="section-head"><h2>Israeli Food</h2></div>
+    <hr class="divider">
+    <div class="menu-grid">
+      <div class="item"><span class="name">Chickpeas Salad</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Shakshuka with Bread</span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">Falafel Plate / Wrap</span><span class="fill"></span><span class="price">₹350</span></div>
+      <div class="item"><span class="name">Hummus Plate<span class="note">with Pita Bread</span></span><span class="fill"></span><span class="price">₹350</span></div>
+      <div class="item"><span class="name">Sabich Sandwich</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Pita Pocket Sandwich/Wrap</span><span class="fill"></span><span class="price">₹350</span></div>
+      <div class="item"><span class="name">Baba Ganoush<span class="note">with Pita/Bread</span></span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">Israeli Platter</span><span class="fill"></span><span class="price">₹500</span></div>
+      <div class="item"><span class="name">Kunafa</span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">Malabi</span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">Coconut Malabi</span><span class="fill"></span><span class="price">₹300</span></div>
+    </div>
+  </section>
+
+  <!-- 08 DESSERTS & SPECIALS -->
+  <section class="section" id="dessert">
+    <div class="section-head"><h2>Desserts &amp; Specials</h2></div>
+    <hr class="divider">
+    
+    <h3>Dessert</h3>
+    <div class="menu-grid">
+      <div class="item"><span class="name">Suji Halwa<span class="note">with Dry Fruits</span></span><span class="fill"></span><span class="price">₹200</span></div>
+      <div class="item"><span class="name">Nutella Chapati</span><span class="fill"></span><span class="price">₹100</span></div>
+      <div class="item"><span class="name">Sewiyan</span><span class="fill"></span><span class="price">₹200</span></div>
+      <div class="item"><span class="name">Gud Churii<span class="note">in Desi Ghee</span></span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Nutella Pancake</span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">Chocolate Pancake</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Banana Pancake</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Coffee Pudding</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Jalebi</span><span class="fill"></span><span class="price">₹300</span></div>
+    </div>
+
+    <h3>MJ's Special</h3>
+    <div class="menu-grid">
+      <div class="item"><span class="name">Special Tea</span><span class="fill"></span><span class="price">₹60</span></div>
+      <div class="item"><span class="name">Veg Sandwich</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Puri Channa</span><span class="fill"></span><span class="price">₹300</span></div>
+      <div class="item"><span class="name">Classic Brownie<span class="note">1 serve</span></span><span class="fill"></span><span class="price">₹420</span></div>
+      <div class="item"><span class="name">Creamy Alfredo Pasta</span><span class="fill"></span><span class="price">₹350</span></div>
+    </div>
+  </section>
+
+  <!-- 09 DRINKS -->
+  <section class="section" id="drinks">
+    <div class="section-head"><h2>Drinks</h2></div>
+    <hr class="divider">
+    <div class="menu-grid">
+      <div class="item"><span class="name">Normal Tea</span><span class="fill"></span><span class="price">₹50</span></div>
+      <div class="item"><span class="name">Ginger, Lemon &amp; Honey Tea</span><span class="fill"></span><span class="price">₹140</span></div>
+      <div class="item"><span class="name">Black Tea / Green Tea</span><span class="fill"></span><span class="price">₹50</span></div>
+      <div class="item"><span class="name">Hot Coffee</span><span class="fill"></span><span class="price">₹150</span></div>
+      <div class="item"><span class="name">Hot Milk</span><span class="fill"></span><span class="price">₹120</span></div>
+      <div class="item"><span class="name">Turmeric Milk</span><span class="fill"></span><span class="price">₹130</span></div>
+      <div class="item"><span class="name">Banana Smoothie</span><span class="fill"></span><span class="price">₹200</span></div>
+      <div class="item"><span class="name">Mango Shake<span class="note">Seasonal</span></span><span class="fill"></span><span class="price">₹200</span></div>
+      <div class="item"><span class="name">Chocolate Shake</span><span class="fill"></span><span class="price">₹200</span></div>
+      <div class="item"><span class="name">Cold Coffee</span><span class="fill"></span><span class="price">₹250</span></div>
+      <div class="item"><span class="name">Oreo Shake</span><span class="fill"></span><span class="price">₹160</span></div>
+      <div class="item"><span class="name">Hot Chocolate</span><span class="fill"></span><span class="price">₹180</span></div>
+      <div class="item"><span class="name">Lassi<span class="note">Sweet/Salty</span></span><span class="fill"></span><span class="price">₹150</span></div>
+      <div class="item"><span class="name">Classic Virgin Mojito</span><span class="fill"></span><span class="price">₹130</span></div>
+      <div class="item"><span class="name">Chia Seed Lemon Mojito</span><span class="fill"></span><span class="price">₹150</span></div>
+      <div class="item"><span class="name">Sabja Seed (Basil) Lemon Mojito</span><span class="fill"></span><span class="price">₹150</span></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="bottom-call">
+  <a href="tel:+917018375845">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+    Call for Order: 7018375845
+  </a>
+</div>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-left">
+      <div class="made-with-love">Designed and developed by Soham Lonkar</div>
+      <h3>Soham Lonkar</h3>
+      <p>Building high-performance web applications, AI-augmented systems, and scalable digital experiences.</p>
+      <a href="https://www.sohamlonkar.com/" target="_blank" class="portfolio-link">www.sohamlonkar.com</a>
+    </div>
+    <div class="footer-right">
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sohamlonkar1026@gmail.com" target="_blank">sohamlonkar1026@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <a href="https://wa.me/919049235983" target="_blank">+91 90492 35983</a>
+      </div>
+      <div class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        Pune, India
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // stagger item entrance animation per section, on scroll
+  const items = document.querySelectorAll('.item');
+  items.forEach((el,i)=>{ el.style.animationDelay = (0.03*(i%8))+'s'; });
+
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.querySelectorAll('.item').forEach((it,i)=>{
+          it.style.animationPlayState = 'running';
+        });
+      }
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.section').forEach(s=>observer.observe(s));
+
+  // active nav highlight
+  const navLinks = document.querySelectorAll('.nav a');
+  const sections = document.querySelectorAll('.section');
+  const navObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      const id = entry.target.id;
+      const link = document.querySelector(`.nav a[href="#${id}"]`);
+      if(entry.isIntersecting){
+        navLinks.forEach(l=>l.classList.remove('active'));
+        if(link) link.classList.add('active');
+      }
+    });
+  },{rootMargin:'-40% 0px -50% 0px'});
+  sections.forEach(s=>navObserver.observe(s));
+</script>
+
+</body>
+</html>
